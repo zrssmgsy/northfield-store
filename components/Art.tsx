@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react'
+import type { Kind } from '@/lib/data'
+
 // Built-in product illustrations, tinted by the selected color.
-const Shadow = ({ rx = 62 }) => <ellipse cx="100" cy="182" rx={rx} ry="7" fill="#000" opacity=".12" />
+const Shadow = ({ rx = 62 }: { rx?: number }) => <ellipse cx="100" cy="182" rx={rx} ry="7" fill="#000" opacity=".12" />
 const Shade = { fill: '#000', opacity: 0.13 }
 
-const PARTS = {
+const PARTS: Record<Kind, (c?: string) => ReactNode> = {
   tote: (c) => (
     <>
       <Shadow />
@@ -77,9 +80,9 @@ const PARTS = {
   ),
 }
 
-export default function Art({ kind, color, className = '' }) {
+export default function Art({ kind, color }: { kind: Kind; color?: string }) {
   return (
-    <svg className={className} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg className="h-full w-full" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       {(PARTS[kind] || PARTS.tote)(color)}
     </svg>
   )

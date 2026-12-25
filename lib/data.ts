@@ -1,12 +1,19 @@
+export type Color = { name: string; hex: string }
+export type Kind = 'tote' | 'backpack' | 'mug' | 'bottle' | 'cap' | 'tee' | 'hoodie' | 'notebook'
+export type Product = {
+  id: string; name: string; price: number; cat: string; kind: Kind; bg: string
+  colors: Color[]; desc: string; details: string[]; sizes?: string[]; image?: string
+}
+
 export const STORE = { name: 'Northfield', currency: '$', freeShippingAt: 75, shipping: 6 }
 export const CATEGORIES = ['All', 'Bags', 'Apparel', 'Home']
-export const money = (n) => `${STORE.currency}${n.toFixed(2)}`
+export const money = (n: number) => `${STORE.currency}${n.toFixed(2)}`
 
 const SIZES = ['S', 'M', 'L', 'XL']
-const c = (name, hex) => ({ name, hex })
+const c = (name: string, hex: string): Color => ({ name, hex })
 
 // kind = built-in illustration. For real photos, add `image: '/images/file.jpg'`.
-export const PRODUCTS = [
+export const PRODUCTS: Product[] = [
   { id: 'canvas-tote', name: 'Canvas Tote', price: 28, cat: 'Bags', kind: 'tote', bg: '#e6eee9', colors: [c('Sand', '#d9c7a3'), c('Charcoal', '#3a3d42'), c('Olive', '#7b8456')],
     desc: 'A roomy everyday tote in heavy 12 oz cotton canvas, with reinforced handles that carry real weight.',
     details: ['12 oz cotton canvas', 'Inner pocket for keys and cards', 'Holds up to 10 kg'] },

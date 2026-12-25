@@ -4,8 +4,10 @@ node_modules/
 .pnp.js
 
 # Production build
-dist/
-dist-ssr/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Environment variables
 .env
